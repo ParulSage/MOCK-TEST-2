@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PU CET (PG) LLM — Hard Mock Test 1 (2026/2027)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f0f2f8; color: #1e293b; }
+  button { font-family: inherit; }
+
+  /* ===== INTRO ===== */
+  .intro-wrap {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f1b3c 0%, #1a3a6e 60%, #2d1b4e 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    padding: 20px;
+  }
+  .intro-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 16px;
+    padding: 48px 40px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .intro-head { text-align: center; margin-bottom: 32px; }
+  .intro-eyebrow {
+    font-size: 13px; font-family: Arial, sans-serif; letter-spacing: 3px;
+    color: #8B1A1A; font-weight: 700; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .intro-title { font-size: 26px; font-weight: 800; color: #0f1b3c; margin: 0 0 6px; line-height: 1.2; }
+  .intro-sub { font-size: 16px; color: #5B2D8E; font-weight: 600; }
+  .intro-badge {
+    display: inline-block; margin-top: 10px; background: #8B1A1A; color: white;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 14px;
+    border-radius: 20px; font-family: Arial, sans-serif;
+  }
+  .intro-panel {
+    background: #f8f9fc; border-radius: 12px; padding: 24px; margin-bottom: 28px; border: 1px solid #e2e6f0;
+  }
+  .intro-stats {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px;
+  }
+  .intro-stat {
+    text-align: center; background: white; border-radius: 8px; padding: 12px 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .intro-stat .val { font-size: 22px; font-weight: 800; color: #0f1b3c; }
+  .intro-stat .label { font-size: 11px; color: #64748b; font-family: Arial, sans-serif; }
+  .intro-sections { font-size: 13px; font-family: Arial, sans-serif; color: #475569; }
+  .intro-section-row {
+    display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #e2e6f0;
+  }
+  .intro-section-row .name { font-weight: 600; }
+  .intro-section-row .count { color: #64748b; }
+  .intro-instructions {
+    background: #fff8f0; border: 1px solid #fed7aa; border-radius: 8px; padding: 14px 16px;
+    margin-bottom: 28px; font-size: 12.5px; font-family: Arial, sans-serif; color: #7c3d12; line-height: 1.6;
+  }
+  .btn-primary {
+    width: 100%; background: linear-gradient(135deg, #8B1A1A, #0f1b3c); color: white; border: none;
+    border-radius: 10px; padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer;
+    letter-spacing: 0.5px; font-family: Arial, sans-serif;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+
+  /* ===== TEST ===== */
+  .test-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+  .test-header {
+    background: linear-gradient(90deg, #0f1b3c, #1a3a6e); padding: 10px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .test-header .title { color: white; font-size: 13px; font-weight: 700; }
+  .timer-box {
+    background: rgba(255,255,255,0.1); border-radius: 8px; padding: 6px 16px;
+    font-family: 'Courier New', monospace; font-size: 18px; font-weight: 800;
+  }
+  .timer-green { color: #86efac; }
+  .timer-amber { color: #fbbf24; }
+  .timer-red { color: #fca5a5; border: 1px solid #fca5a5; }
+  .btn-submit-top {
+    background: #8B1A1A; color: white; border: none; border-radius: 6px; padding: 6px 14px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .test-body {
+    display: flex; flex: 1; max-width: 1100px; margin: 0 auto; width: 100%; padding: 16px; gap: 16px;
+  }
+  @media (max-width: 800px) {
+    .test-body { flex-direction: column; }
+    .sidebar { width: 100% !important; }
+  }
+
+  /* sidebar */
+  .sidebar { width: 220px; flex-shrink: 0; }
+  .panel {
+    background: white; border-radius: 10px; padding: 12px; margin-bottom: 12px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+  }
+  .panel-title {
+    font-size: 10px; font-weight: 800; color: #64748b; letter-spacing: 1.5px; margin-bottom: 8px;
+  }
+  .section-btn {
+    width: 100%; text-align: left; border-radius: 6px; padding: 6px 8px; margin-bottom: 4px;
+    cursor: pointer; font-size: 11px; background: transparent; border: 1px solid transparent;
+  }
+  .section-btn .sec-stats { color: #94a3b8; font-size: 10px; margin-top: 1px; }
+  .qgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .qbtn {
+    width: 100%; height: 28px; border-radius: 4px; border: 1px solid transparent; cursor: pointer;
+    font-size: 10px; font-weight: 700; background: #e2e8f0; color: #1e293b;
+  }
+  .qbtn.active { border: 2px solid #0f1b3c; background: #0f1b3c; color: white; }
+  .qbtn.answered { color: white; }
+  .qbtn.visited { background: #fde68a; }
+  .legend { margin-top: 10px; font-size: 10px; color: #64748b; }
+  .legend-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+
+  /* question area */
+  .question-area { flex: 1; min-width: 0; }
+  .question-card {
+    background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 8px rgba(0,0,0,0.08); margin-bottom: 12px;
+  }
+  .section-tag {
+    border-radius: 8px; padding: 8px 14px; margin-bottom: 20px; display: flex;
+    justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700;
+  }
+  .section-tag .count { font-size: 11px; color: #64748b; font-weight: 400; }
+  .question-text {
+    font-size: 15px; font-weight: 600; color: #1e293b; line-height: 1.6; margin-bottom: 10px;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .question-text .qnum { font-weight: 800; margin-right: 8px; }
+  .tag-pill {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle;
+    font-family: Arial, sans-serif; text-transform: uppercase;
+  }
+  .tag-match { background: #ede9fe; color: #5b21b6; }
+  .tag-ar { background: #fef3c7; color: #92400e; }
+
+  /* match-the-following table */
+  .match-table { margin: 4px 0 20px; border-collapse: collapse; width: 100%; font-size: 13px; font-family: Arial, sans-serif; }
+  .match-table th, .match-table td { border: 1px solid #e2e8f0; padding: 7px 12px; text-align: left; }
+  .match-table th { background: #f8f9fc; font-weight: 700; color: #475569; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+  .match-table td { color: #334155; }
+
+  /* assertion-reason block */
+  .ar-block {
+    margin: 4px 0 20px; background: #f8f9fc; border-left: 3px solid #94a3b8; padding: 12px 16px;
+    font-size: 13.5px; line-height: 1.7; border-radius: 0 8px 8px 0; font-family: Arial, sans-serif;
+  }
+  .ar-block .ar-label { font-weight: 800; color: #0f1b3c; margin-right: 6px; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    text-align: left; background: #f8f9fc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 12px 16px; cursor: pointer; font-size: 14px; color: #374151; font-weight: 400;
+    transition: all 0.15s ease; display: flex; align-items: flex-start; gap: 10px; width: 100%;
+  }
+  .option-btn.selected { font-weight: 700; }
+  .opt-letter {
+    width: 22px; height: 22px; border-radius: 50%; background: #e2e8f0; color: #64748b;
+    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-letter.selected { color: white; }
+  .opt-text { line-height: 1.4; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; }
+  .nav-btn {
+    border-radius: 8px; padding: 10px 20px; cursor: pointer; font-weight: 600; font-size: 13px;
+    border: 1px solid #e2e8f0; background: white; color: #0f1b3c;
+  }
+  .nav-btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+  .nav-btn.next { background: #0f1b3c; color: white; border: none; }
+  .nav-btn.submit { background: #8B1A1A; color: white; border: none; font-weight: 700; }
+  .nav-status { font-size: 12px; color: #64748b; text-align: center; }
+
+  /* ===== RESULT ===== */
+  .result-wrap { min-height: 100vh; background: #f0f2f8; padding: 24px 16px; }
+  .result-inner { max-width: 880px; margin: 0 auto; }
+  .result-hero {
+    background: linear-gradient(135deg, #0f1b3c, #1a3a6e); border-radius: 16px; padding: 32px;
+    color: white; margin-bottom: 20px; text-align: center;
+  }
+  .result-eyebrow { font-size: 13px; letter-spacing: 3px; color: #93c5fd; margin-bottom: 6px; }
+  .result-title { font-size: 28px; font-weight: 800; margin: 0 0 6px; font-family: Georgia, serif; }
+  .result-score { font-size: 52px; font-weight: 900; color: #fbbf24; line-height: 1.1; }
+  .result-score .out-of { font-size: 24px; color: #93c5fd; }
+  .result-pct { font-size: 18px; color: #dbeafe; margin-top: 4px; }
+  .result-grade {
+    display: inline-block; padding: 6px 20px; border-radius: 20px; margin-top: 12px;
+    font-size: 14px; font-weight: 700; letter-spacing: 1px; color: white;
+  }
+  .result-summary {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;
+  }
+  .summary-card { border-radius: 12px; padding: 16px; text-align: center; }
+  .summary-card .val { font-size: 28px; font-weight: 800; }
+  .summary-card .label { font-size: 12px; color: #64748b; margin-top: 4px; }
+  .result-section {
+    background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+  }
+  .result-section h2 { font-size: 16px; font-weight: 800; color: #0f1b3c; margin-bottom: 16px; font-family: Georgia, serif; }
+  .sw-row { margin-bottom: 14px; }
+  .sw-head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .sw-head .name { font-size: 13px; font-weight: 600; }
+  .sw-head .score { font-size: 13px; font-weight: 700; color: #0f1b3c; }
+  .sw-bar-bg { background: #e2e8f0; border-radius: 4px; height: 8px; }
+  .sw-bar-fill { border-radius: 4px; height: 8px; transition: width 0.8s ease; }
+  .sw-detail { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+  .sol-section-tag {
+    border-radius: 8px; padding: 10px 16px; margin-bottom: 16px; border: 2px solid;
+  }
+  .sol-section-tag .name { font-size: 14px; font-weight: 800; }
+  .sol-card { margin-bottom: 16px; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; }
+  .sol-card.correct { border-color: #86efac; }
+  .sol-card.wrong { border-color: #fca5a5; }
+  .sol-q { padding: 12px 16px; background: #f8f9fc; }
+  .sol-card.correct .sol-q { background: #f0fff4; }
+  .sol-card.wrong .sol-q { background: #fff5f5; }
+  .sol-q .qno { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+  .sol-q .qtext { font-size: 13.5px; font-weight: 600; color: #1e293b; line-height: 1.5; }
+  .sol-body { padding: 10px 16px; font-size: 12.5px; }
+  .sol-opt { border-radius: 6px; padding: 5px 10px; margin-bottom: 3px; color: #475569; }
+  .sol-opt.correct-opt { background: #dcfce7; color: #15803d; font-weight: 700; }
+  .sol-opt.user-wrong-opt { background: #fee2e2; color: #b91c1c; font-weight: 700; }
+  .sol-explanation {
+    margin-top: 8px; background: #f0f4ff; border-radius: 6px; padding: 8px 10px; font-size: 12px;
+    color: #1e40af; line-height: 1.5;
+  }
+  .sol-skipped { margin-top: 4px; font-size: 12px; color: #94a3b8; }
+  .btn-retake {
+    width: 100%; background: linear-gradient(135deg, #8B1A1A, #0f1b3c); color: white; border: none;
+    border-radius: 10px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+/* ============================================================
+   DATA
+   Hard Mock Test 1 — Match the Following / Assertion-Reason /
+   Case-law based MCQs (PYQ-oriented, PU CET PG LLM)
+   ============================================================ */
+const SECTIONS = [
+  {
+    id: "A",
+    title: "Constitutional, Public, Administrative, Environmental Law & Human Rights",
+    short: "Const. & Public Law",
+    color: "#B8860B",
+    bg: "#fffbf0",
+    questions: [
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Kesavananda Bharati", "B. L. Chandra Kumar", "C. Minerva Mills", "D. I.R. Coelho"],
+        listII: ["1. Judicial Review", "2. Basic Structure", "3. Limited Amending Power", "4. Ninth Schedule Review"],
+        opts: ["A-2, B-1, C-3, D-4", "A-1, B-2, C-3, D-4", "A-2, B-3, C-1, D-4", "A-4, B-1, C-3, D-2"],
+        ans: 0,
+        exp: "Kesavananda Bharati (1973) propounded the Basic Structure doctrine. L. Chandra Kumar (1997) held that judicial review of tribunal orders under Articles 32/226 is part of the basic structure. Minerva Mills (1980) held the amending power under Article 368 is limited. I.R. Coelho (2007) held that laws placed in the Ninth Schedule after 1973 are subject to basic structure review."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Every constitutional amendment can be challenged before the Supreme Court.",
+        reason: "The amending power under Article 368 is not unlimited.",
+        opts: ["Both A and R true; R explains A", "Both true; R not explanation", "A false; R true", "Both false"],
+        ans: 0,
+        exp: "Since Article 368's amending power is limited by the basic structure doctrine (Kesavananda Bharati, Minerva Mills), any amendment can in principle be tested against this limit before the Supreme Court — R correctly explains why A is true."
+      },
+      {
+        type: "normal",
+        q: "A preventive detention order was passed against X. The grounds of detention were supplied after 40 days. Which constitutional safeguard is most directly violated?",
+        opts: ["Article 19", "Article 21", "Article 22(5)", "Article 32"],
+        ans: 2,
+        exp: "Article 22(5) requires that grounds of detention be communicated to the detenu 'as soon as may be' so that he can make a representation. Courts have held that an unexplained delay of this magnitude (40 days) violates Article 22(5)."
+      },
+      {
+        type: "normal",
+        q: "Which of the following was NOT recognized as a facet of Article 21?",
+        opts: ["Right to Privacy", "Right to Clean Environment", "Right to Property", "Right to Legal Aid"],
+        ans: 2,
+        exp: "The Right to Property was removed from Part III by the 44th Amendment (1978) and is now only a constitutional right under Article 300A — it is not read as a facet of Article 21, unlike privacy (Puttaswamy), a clean environment (Subhash Kumar) and legal aid (Hussainara Khatoon)."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Maneka Gandhi", "B. Puttaswamy", "C. Olga Tellis", "D. Hussainara Khatoon"],
+        listII: ["1. Procedure must be fair", "2. Privacy", "3. Livelihood", "4. Speedy Trial"],
+        opts: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-3, C-2, D-4", "A-4, B-2, C-1, D-3"],
+        ans: 0,
+        exp: "Maneka Gandhi (1978) — procedure under Article 21 must be fair, just and reasonable; Puttaswamy (2017) — privacy is a fundamental right; Olga Tellis (1985) — right to livelihood is part of the right to life; Hussainara Khatoon (1979) — right to a speedy trial."
+      },
+      {
+        type: "normal",
+        q: "A law classifies citizens based solely on eye colour. The classification would fail because:",
+        opts: ["No reasonable classification", "No intelligible differentia", "No rational nexus", "Both B and C"],
+        ans: 3,
+        exp: "The Article 14 test for valid classification requires (i) an intelligible differentia distinguishing the grouped persons from others, and (ii) a rational nexus between that differentia and the object of the law. A classification based on eye colour satisfies neither requirement."
+      },
+      {
+        type: "normal",
+        q: "Which case is associated with the doctrine of legitimate expectation?",
+        opts: ["A.K. Kraipak", "Navjyoti Coop. Group Housing Society", "Kesavananda Bharati", "Golaknath"],
+        ans: 1,
+        exp: "Navjyoti Co-operative Group Housing Society v. Union of India (1992) is a leading Indian case applying the doctrine of legitimate expectation, where a change of allotment policy affecting existing expectations was held to require a fair hearing."
+      },
+      {
+        type: "normal",
+        q: "Natural justice does NOT ordinarily require:",
+        opts: ["Notice", "Hearing", "Cross-examination in every case", "Absence of bias"],
+        ans: 2,
+        exp: "Notice, a fair hearing, and absence of bias (nemo judex in causa sua) are core requirements of natural justice. The right to cross-examine witnesses, however, is not an inflexible requirement and depends on the nature of the proceeding and statutory scheme."
+      },
+      {
+        type: "match",
+        q: "Match the Following — Environmental Principle and Case:",
+        listI: ["A. Absolute Liability", "B. Sustainable Development", "C. Polluter Pays", "D. Public Trust Doctrine"],
+        listII: ["1. Vellore Citizens", "2. M.C. Mehta (Oleum Gas)", "3. Indian Council for Enviro-Legal Action", "4. M.C. Mehta v. Kamal Nath"],
+        opts: ["A-2, B-1, C-3, D-4", "A-1, B-2, C-4, D-3", "A-2, B-3, C-1, D-4", "A-4, B-1, C-2, D-3"],
+        ans: 0,
+        exp: "Absolute Liability — M.C. Mehta v. Union of India (Oleum Gas Leak, 1987); Sustainable Development — Vellore Citizens Welfare Forum v. Union of India (1996); Polluter Pays — Indian Council for Enviro-Legal Action v. Union of India (1996); Public Trust Doctrine — M.C. Mehta v. Kamal Nath (1997)."
+      },
+      {
+        type: "normal",
+        q: "The doctrine of proportionality is most relevant to:",
+        opts: ["Legislative competence", "Judicial review of administrative action", "Federalism", "Amendment power"],
+        ans: 1,
+        exp: "Proportionality is a standard used by courts to test whether an administrative action or restriction is excessive in relation to its objective — it is a recognized ground of judicial review of administrative (and increasingly legislative) action."
+      },
+      {
+        type: "normal",
+        q: "Which case overruled ADM Jabalpur?",
+        opts: ["Bommai", "Puttaswamy", "Minerva Mills", "Olga Tellis"],
+        ans: 1,
+        exp: "In Justice K.S. Puttaswamy v. Union of India (2017), the nine-judge bench expressly overruled ADM Jabalpur v. Shivakant Shukla (1976), which had held that Article 21 could be suspended during an Emergency."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Delegated legislation is constitutionally permissible.",
+        reason: "The Legislature cannot delegate its essential legislative functions.",
+        opts: ["Both true; R explains A", "Both true; R not explanation", "A true; R false", "A false; R true"],
+        ans: 0,
+        exp: "In re Delhi Laws Act (1951) held that delegated legislation is permissible only so long as the legislature retains and exercises its essential function of laying down policy and delegates only ancillary details — R correctly identifies the limiting condition that explains why A is true."
+      },
+      {
+        type: "normal",
+        q: "A government servant was dismissed without inquiry because holding an inquiry was not reasonably practicable. This exception is contained in:",
+        opts: ["Article 309", "Article 310", "Article 311(2)", "Article 312"],
+        ans: 2,
+        exp: "The proviso to Article 311(2) carves out exceptions to the requirement of holding an inquiry, including where it is not reasonably practicable to hold one, or where dispensing with it is in the interest of the security of the State."
+      },
+      {
+        type: "normal",
+        q: "The concept of continuing mandamus was extensively used in:",
+        opts: ["PIL litigation", "Election disputes", "Tax matters", "Arbitration"],
+        ans: 0,
+        exp: "'Continuing mandamus' — where the court retains seisin of a matter and issues periodic directions to monitor compliance over time — is a tool developed and extensively used in Public Interest Litigation."
+      },
+      {
+        type: "match",
+        q: "Match the Following — Human Rights Instrument and Year:",
+        listI: ["A. UDHR", "B. ICCPR", "C. ICESCR", "D. Vienna Declaration"],
+        listII: ["1. 1966", "2. 1948", "3. 1966", "4. 1993"],
+        opts: ["A-2, B-1, C-3, D-4", "A-1, B-2, C-3, D-4", "A-2, B-3, C-1, D-4", "A-4, B-1, C-2, D-3"],
+        ans: 0,
+        exp: "UDHR was adopted in 1948; ICCPR and ICESCR were both adopted in 1966; the Vienna Declaration and Programme of Action was adopted in 1993."
+      },
+      {
+        type: "normal",
+        q: "The doctrine of eclipse applies primarily to:",
+        opts: ["Post-constitutional laws", "Pre-constitutional laws", "Ordinances", "Delegated legislation"],
+        ans: 1,
+        exp: "The doctrine of eclipse (Bhikaji Narain Dhakras v. State of M.P.) applies to pre-constitutional laws that are inconsistent with fundamental rights — such laws remain 'eclipsed' (unenforceable against citizens) but are not void, and can revive if the inconsistency is removed."
+      },
+      {
+        type: "normal",
+        q: "Who described Fundamental Rights and Directive Principles as complementary and supplementary to each other?",
+        opts: ["Golaknath", "Minerva Mills", "Champakam Dorairajan", "A.D.M. Jabalpur"],
+        ans: 1,
+        exp: "In Minerva Mills v. Union of India (1980), the Supreme Court held that Fundamental Rights and Directive Principles together form the core of the Constitution's commitment to social revolution and are complementary and supplementary to each other."
+      },
+      {
+        type: "normal",
+        q: "The President's Rule case most closely associated with federalism is:",
+        opts: ["Bommai", "Kesavananda", "Golaknath", "Berubari"],
+        ans: 0,
+        exp: "S.R. Bommai v. Union of India (1994) is the landmark case on Article 356 (President's Rule), laying down guidelines for judicial review of such proclamations and affirming federalism as part of the basic structure."
+      },
+      {
+        type: "normal",
+        q: "The burden of proving mala fide exercise of power lies on:",
+        opts: ["Government", "Court", "Petitioner", "Parliament"],
+        ans: 2,
+        exp: "It is well settled that the burden of proving mala fides or a colourable exercise of power lies heavily on the party alleging it (the petitioner), since there is a presumption of regularity in favour of State action."
+      },
+      {
+        type: "normal",
+        q: "A public authority repeatedly changes its stated policy, causing prejudice to citizens who relied on earlier assurances. The strongest administrative law principle available is:",
+        opts: ["Res Judicata", "Legitimate Expectation", "Estoppel against statute", "Waiver"],
+        ans: 1,
+        exp: "The doctrine of legitimate expectation protects a person's reasonable reliance on a public authority's representation or settled practice, requiring fair treatment (such as a hearing or reasons) before the authority departs from it."
+      }
+    ]
+  },
+  {
+    id: "B",
+    title: "Criminal Law",
+    short: "Criminal Law",
+    color: "#8B1A1A",
+    bg: "#fff5f5",
+    questions: [
+      {
+        type: "normal",
+        q: "A loads a gun intending to kill B. Before he fires, he changes his mind and leaves. A is guilty of:",
+        opts: ["Attempt", "Preparation", "Abetment", "Murder"],
+        ans: 1,
+        exp: "Loading a gun is a preparatory act towards an offence. Since A did not go further (e.g., did not fire), this remains mere preparation, which — except for a few specified offences — is not punishable."
+      },
+      {
+        type: "normal",
+        q: "Which case laid down the 'Rarest of Rare' doctrine?",
+        opts: ["Machhi Singh", "Bachan Singh", "Mithu", "Nanavati"],
+        ans: 1,
+        exp: "Bachan Singh v. State of Punjab (1980) laid down the 'rarest of rare' doctrine for imposing the death penalty, holding that life imprisonment is the rule and death the exception."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Nanavati", "B. Bachan Singh", "C. Sharad Birdhichand", "D. Kartar Singh"],
+        listII: ["1. Grave and Sudden Provocation", "2. Death Penalty", "3. Circumstantial Evidence", "4. Terrorism Law"],
+        opts: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4", "A-4, B-2, C-1, D-3"],
+        ans: 0,
+        exp: "K.M. Nanavati v. State of Maharashtra (1961) — grave and sudden provocation; Bachan Singh — death penalty/rarest of rare; Sharad Birdhichand Sarda v. State of Maharashtra (1984) — five golden principles of circumstantial evidence; Kartar Singh v. State of Punjab (1994) — constitutionality of TADA (terrorism law)."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Motive is not an essential ingredient of every offence.",
+        reason: "Mens rea and motive are distinct concepts.",
+        opts: ["Both true; R explains A", "Both true; R not explanation", "A false; R true", "Both false"],
+        ans: 0,
+        exp: "Motive (the underlying reason for an act) is conceptually distinct from mens rea (the guilty mental state required for the offence). Because motive is generally not part of an offence's legal definition, its absence does not negate guilt — and this is precisely because motive and mens rea are different things."
+      },
+      {
+        type: "normal",
+        q: "X administers poison to Y intending death. Y survives because of timely medical treatment. X is liable for:",
+        opts: ["Preparation", "Attempt to Murder", "Hurt only", "No offence"],
+        ans: 1,
+        exp: "Administering poison with intent to kill is a direct act towards committing murder, going beyond mere preparation. Since death did not occur due to an intervening cause (medical treatment) rather than X's choice, X is liable for attempt to murder under Section 307 IPC."
+      },
+      {
+        type: "normal",
+        q: "A and B agree to kill C. Before any overt act is committed, the police discover the plan. A and B are liable for:",
+        opts: ["Attempt to murder", "Criminal conspiracy", "Abetment only", "No offence"],
+        ans: 1,
+        exp: "An agreement between two or more persons to commit an illegal act itself constitutes the offence of criminal conspiracy (Section 120A/120B IPC) — the agreement is the offence, regardless of whether any further step was taken."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Tukaram v. State of Maharashtra (Mathura Case)", "B. Vishaka v. State of Rajasthan", "C. Lalita Kumari v. State of U.P.", "D. Arnesh Kumar v. State of Bihar"],
+        listII: ["1. Custodial rape reforms", "2. Sexual harassment guidelines", "3. Mandatory FIR", "4. Arrest safeguards"],
+        opts: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3", "A-3, B-2, C-1, D-4", "A-1, B-4, C-2, D-3"],
+        ans: 0,
+        exp: "The Mathura case led to the 1983 reforms on custodial rape; Vishaka (1997) gave sexual harassment guidelines; Lalita Kumari (2014) made FIR registration mandatory for cognizable offences; Arnesh Kumar (2014) laid down arrest safeguards under Section 498A."
+      },
+      {
+        type: "normal",
+        q: "Which of the following is NOT one of the five golden principles of circumstantial evidence laid down in Sharad Birdhichand Sarda?",
+        opts: ["Circumstances must be fully established", "Circumstances must be consistent only with guilt", "Circumstances may create strong suspicion", "Chain of evidence must be complete"],
+        ans: 2,
+        exp: "The five golden principles require circumstances to be fully established, consistent only with guilt, conclusive, exclusive of every other hypothesis, and to form a complete chain. The judgment expressly clarifies that mere 'strong suspicion' falls short of proof — it is not part of the test for conviction."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Every homicide is culpable homicide.",
+        reason: "Every culpable homicide is murder.",
+        opts: ["A and R true", "A true, R false", "A false, R true", "Both false"],
+        ans: 1,
+        exp: "Culpable homicide (Section 299 IPC) is the genus, of which murder (Section 300 IPC) is an aggravated species. Treating 'homicide' here as criminal/culpable homicide, A holds, but R is false — not every culpable homicide amounts to murder; some remain culpable homicide not amounting to murder under Section 304."
+      },
+      {
+        type: "normal",
+        q: "X fires at Y intending to kill him but misses. X is guilty of:",
+        opts: ["Preparation", "Attempt", "Hurt", "No offence"],
+        ans: 1,
+        exp: "Firing a loaded weapon at a person with intent to kill constitutes attempt to murder under Section 307 IPC regardless of whether the shot connects — the act goes well beyond mere preparation."
+      },
+      {
+        type: "normal",
+        q: "A police officer records a confession from an accused while in custody. The confession is:",
+        opts: ["Always admissible", "Admissible if voluntary", "Generally inadmissible", "Conclusive proof"],
+        ans: 2,
+        exp: "Section 25 of the Evidence Act makes a confession made to a police officer inadmissible against the accused, irrespective of whether it was voluntary — a near-absolute bar, subject to limited exceptions like Section 27."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Section 24 Evidence Act", "B. Section 27 Evidence Act", "C. Section 32 Evidence Act", "D. Section 45 Evidence Act"],
+        listII: ["1. Expert Opinion", "2. Discovery Statement", "3. Dying Declaration", "4. Induced Confession"],
+        opts: ["A-4, B-2, C-3, D-1", "A-2, B-3, C-4, D-1", "A-1, B-2, C-3, D-4", "A-4, B-1, C-2, D-3"],
+        ans: 0,
+        exp: "Section 24 — confessions caused by inducement/threat/promise are irrelevant (4); Section 27 — statements leading to discovery of facts (2); Section 32 — statements of persons who cannot be called as witnesses, including dying declarations (3); Section 45 — opinions of experts (1)."
+      },
+      {
+        type: "normal",
+        q: "The maxim 'falsus in uno, falsus in omnibus':",
+        opts: ["Fully applies in India", "Partially applies", "Is generally not accepted as a rule of law in India", "Is mandatory under the Evidence Act"],
+        ans: 2,
+        exp: "Indian courts have consistently held that 'false in one thing, false in everything' is not a rule of evidence in India — courts may accept the reliable part of a witness's testimony while rejecting the unreliable part."
+      },
+      {
+        type: "normal",
+        q: "A child witness is competent if:",
+        opts: ["Above 18 years", "Above 12 years", "The court finds the child has sufficient understanding", "Supported by parents"],
+        ans: 2,
+        exp: "Section 118 of the Evidence Act makes every person competent to testify unless the court considers that tender age or similar factors prevent them from understanding the questions or giving rational answers — competency of a child witness depends on the court's satisfaction, not a fixed age."
+      },
+      {
+        type: "normal",
+        q: "Which case is most closely associated with custodial violence and compensation jurisprudence?",
+        opts: ["Rudul Sah", "Nanavati", "Golaknath", "Bachan Singh"],
+        ans: 0,
+        exp: "Rudul Sah v. State of Bihar (1983) was the first case in which the Supreme Court awarded monetary compensation in a habeas corpus petition for illegal detention, founding India's compensatory jurisprudence for custodial abuse."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "An accomplice is a competent witness.",
+        reason: "Conviction can legally be based on uncorroborated accomplice testimony.",
+        opts: ["Both true and R explains A", "Both true but R not explanation", "A true, R false", "A false, R true"],
+        ans: 1,
+        exp: "Section 133 of the Evidence Act makes an accomplice a competent witness, and an uncorroborated accomplice's testimony can legally sustain a conviction — both statements (A and R) are independently true, but R (about sufficiency of evidence) does not explain why A (competency as a witness) is true; competency and sufficiency are distinct questions."
+      },
+      {
+        type: "normal",
+        q: "X steals property and immediately uses force to retain possession while escaping. The offence becomes:",
+        opts: ["Theft", "Extortion", "Robbery", "Criminal breach of trust"],
+        ans: 2,
+        exp: "Under Section 390 IPC, theft becomes robbery if, while committing the theft or while carrying away property obtained by theft, the offender voluntarily causes or attempts to cause death, hurt, or wrongful restraint, or fear of these."
+      },
+      {
+        type: "normal",
+        q: "Which of the following requires entrustment of property?",
+        opts: ["Theft", "Robbery", "Criminal breach of trust", "Mischief"],
+        ans: 2,
+        exp: "Criminal breach of trust (Section 405 IPC) requires that property be entrusted to, or that dominion over it be given to, the accused, who then dishonestly misappropriates or converts it — entrustment is the defining element."
+      },
+      {
+        type: "normal",
+        q: "A person voluntarily causes death while exercising the right of private defence beyond permissible limits. The case may fall under:",
+        opts: ["Murder", "Culpable homicide not amounting to murder", "No offence", "Attempt"],
+        ans: 1,
+        exp: "Exception 2 to Section 300 IPC reduces culpable homicide done in good faith in the exercise of the right of private defence — where the person exceeds the power given by law without premeditation or intention to cause more harm than necessary — to culpable homicide not amounting to murder."
+      },
+      {
+        type: "normal",
+        q: "The principle that 'bail is the rule and jail is the exception' is associated with:",
+        opts: ["State of Rajasthan v. Balchand", "Bachan Singh", "Nanavati", "Kartar Singh"],
+        ans: 0,
+        exp: "In State of Rajasthan v. Balchand alias Baliay (1977), Justice Krishna Iyer laid down the principle that 'the basic rule may perhaps be bail, not jail,' a foundational statement of Indian bail jurisprudence."
+      }
+    ]
+  },
+  {
+    id: "C",
+    title: "Civil Law",
+    short: "Civil Law",
+    color: "#2C5F2E",
+    bg: "#f0fff4",
+    questions: [
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Section 10 CPC", "B. Section 11 CPC", "C. Section 148A CPC", "D. Section 151 CPC"],
+        listII: ["1. Caveat", "2. Res Judicata", "3. Res Sub Judice", "4. Inherent Powers"],
+        opts: ["A-3, B-2, C-1, D-4", "A-2, B-3, C-4, D-1", "A-1, B-2, C-3, D-4", "A-3, B-1, C-2, D-4"],
+        ans: 0,
+        exp: "Section 10 CPC — res sub judice/stay of suit (3); Section 11 CPC — res judicata (2); Section 148A CPC — right to lodge a caveat (1); Section 151 CPC — inherent powers of the court (4)."
+      },
+      {
+        type: "normal",
+        q: "A matter directly and substantially in issue has already been finally decided between the same parties. The subsequent suit is barred by:",
+        opts: ["Res Sub Judice", "Estoppel", "Res Judicata", "Waiver"],
+        ans: 2,
+        exp: "Section 11 CPC embodies the principle of res judicata — once a competent court has finally decided a matter directly and substantially in issue between the same parties, it cannot be re-litigated in a subsequent suit."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Every decree is an order.",
+        reason: "Every order is not a decree.",
+        opts: ["Both true", "Both false", "A false, R true", "A true, R false"],
+        ans: 2,
+        exp: "A decree (Section 2(2) CPC) and an order (Section 2(14) CPC) are distinct, mutually exclusive categories of formal court adjudications — so 'every decree is an order' is false. However, R is true: orders include many interlocutory/procedural decisions that do not conclusively determine the rights of parties, and so are not decrees."
+      },
+      {
+        type: "normal",
+        q: "Which of the following is NOT essential for a valid contract?",
+        opts: ["Free consent", "Lawful object", "Consideration", "Registration"],
+        ans: 3,
+        exp: "Section 10 of the Indian Contract Act, 1872 requires free consent, lawful consideration, lawful object, competent parties, and intention to create a legal obligation. Registration is not a general requirement for contractual validity — it is mandated separately only for specific categories of documents."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Carlill v. Carbolic Smoke Ball", "B. Mohori Bibee", "C. Hadley v. Baxendale", "D. Lalman Shukla"],
+        listII: ["1. Unilateral Offer", "2. Minor's Agreement Void", "3. Remote Damages", "4. Knowledge of Offer"],
+        opts: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-4, C-2, D-3", "A-3, B-2, C-1, D-4"],
+        ans: 0,
+        exp: "Carlill v. Carbolic Smoke Ball Co. (1893) — unilateral offer to the world (1); Mohori Bibee v. Dharmodas Ghosh (1903) — a minor's agreement is void ab initio (2); Hadley v. Baxendale (1854) — remoteness of damages (3); Lalman Shukla v. Gauri Dutt (1913) — acceptance requires knowledge of the offer (4)."
+      },
+      {
+        type: "normal",
+        q: "A contract entered into under coercion is:",
+        opts: ["Void", "Illegal", "Voidable at the option of the aggrieved party", "Enforceable"],
+        ans: 2,
+        exp: "Section 19 of the Indian Contract Act provides that where consent to an agreement is caused by coercion, fraud, or misrepresentation, the agreement is a contract voidable at the option of the party whose consent was so obtained."
+      },
+      {
+        type: "normal",
+        q: "The doctrine of part performance under Section 53A TPA can be used as:",
+        opts: ["Sword and shield", "Sword only", "Shield only", "Neither"],
+        ans: 2,
+        exp: "Section 53A TPA gives a transferee who has taken possession in part performance of a contract a defence against the transferor's claim to dispossess them — it operates purely as a 'shield,' and cannot independently be used as a 'sword' to assert title or sue."
+      },
+      {
+        type: "normal",
+        q: "A transfers property to B during the pendency of litigation regarding the same property. The doctrine applicable is:",
+        opts: ["Res Judicata", "Lis Pendens", "Estoppel", "Election"],
+        ans: 1,
+        exp: "Section 52 of the Transfer of Property Act embodies the doctrine of lis pendens — a transfer of immovable property during the pendency of a suit in which the right to that property is directly in question cannot affect the rights of the other party to the suit."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Specific performance is a discretionary remedy.",
+        reason: "Every breach of contract automatically entitles a party to specific performance.",
+        opts: ["A true, R false", "A false, R true", "Both true", "Both false"],
+        ans: 0,
+        exp: "Specific performance under the Specific Relief Act has traditionally involved judicial discretion guided by settled principles (A is true). R is false — not every breach automatically entitles a party to specific performance; the remedy remains subject to the conditions and exceptions laid down in the Act."
+      },
+      {
+        type: "normal",
+        q: "Which case is regarded as the leading authority on consideration moving from a third person under Indian law?",
+        opts: ["Mohori Bibee", "Chinnaya v. Ramayya", "Carlill", "Hadley v. Baxendale"],
+        ans: 1,
+        exp: "Chinnaya v. Ramayya (1882, Madras HC) held that consideration may move from a person other than the promisee, consistent with Section 2(d) of the Indian Contract Act — a departure from the strict English privity-of-consideration rule."
+      }
+    ]
+  },
+  {
+    id: "D",
+    title: "Commercial Law & Civil Law (Advanced)",
+    short: "Commercial & Civil (Adv.)",
+    color: "#1a3a6e",
+    bg: "#f0f4ff",
+    questions: [
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Salomon v. Salomon", "B. Foss v. Harbottle", "C. Turquand's Case", "D. Gilford Motor Co."],
+        listII: ["1. Corporate Veil", "2. Separate Legal Entity", "3. Indoor Management", "4. Majority Rule"],
+        opts: ["A-2, B-4, C-3, D-1", "A-1, B-4, C-2, D-3", "A-2, B-3, C-4, D-1", "A-3, B-2, C-1, D-4"],
+        ans: 0,
+        exp: "Salomon v. Salomon & Co. (1897) — separate legal entity (2); Foss v. Harbottle (1843) — majority rule/proper plaintiff principle (4); Royal British Bank v. Turquand (1856) — doctrine of indoor management (3); Gilford Motor Co. v. Horne (1933) — piercing the corporate veil (1)."
+      },
+      {
+        type: "normal",
+        q: "A company enters into a contract beyond the objects contained in its Memorandum. The contract is:",
+        opts: ["Voidable", "Ratifiable by shareholders", "Ultra vires and void", "Valid if consideration exists"],
+        ans: 2,
+        exp: "Under the doctrine of ultra vires (Ashbury Railway Carriage Co. v. Riche, 1875), an act or contract beyond the objects stated in a company's Memorandum is ultra vires and void ab initio — it cannot be ratified even by unanimous shareholder consent."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "The doctrine of Indoor Management protects outsiders dealing with a company.",
+        reason: "Outsiders are presumed to know the internal proceedings of a company.",
+        opts: ["Both true", "Both false", "A true, R false", "A false, R true"],
+        ans: 2,
+        exp: "A is true — the Turquand rule/doctrine of indoor management protects bona fide outsiders from internal procedural irregularities of a company. R is false and, in fact, states the opposite: outsiders are NOT presumed to know internal management irregularities; they are only deemed to have constructive notice of public documents like the MOA and AOA."
+      },
+      {
+        type: "normal",
+        q: "Which of the following is an exception to the rule in Foss v. Harbottle?",
+        opts: ["Fraud on minority", "Ultra vires act", "Illegal act", "All of the above"],
+        ans: 3,
+        exp: "The rule in Foss v. Harbottle (that only the company can sue for wrongs done to it) admits several recognized exceptions, including fraud on the minority, ultra vires/illegal acts, acts requiring a special majority not obtained, and infringement of individual membership rights."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Promissory Note", "B. Bill of Exchange", "C. Cheque", "D. Crossing"],
+        listII: ["1. Drawn on banker", "2. Unconditional promise", "3. Unconditional order", "4. Additional security"],
+        opts: ["A-2, B-3, C-1, D-4", "A-3, B-2, C-1, D-4", "A-2, B-1, C-3, D-4", "A-4, B-3, C-1, D-2"],
+        ans: 0,
+        exp: "Promissory Note — an unconditional promise to pay (2); Bill of Exchange — an unconditional order to pay (3); Cheque — a bill of exchange drawn on a specified banker, payable on demand (1); Crossing — two parallel transverse lines providing additional security for payment through a bank account (4)."
+      },
+      {
+        type: "normal",
+        q: "A cheque is dishonoured for insufficiency of funds. The statutory notice period under the Negotiable Instruments Act is:",
+        opts: ["15 days", "30 days", "45 days", "60 days"],
+        ans: 1,
+        exp: "Under the proviso to Section 138 NI Act, the payee/holder must give the drawer written notice demanding payment within 30 days of receiving information from the bank about the dishonour."
+      },
+      {
+        type: "normal",
+        q: "The doctrine of Caveat Emptor means:",
+        opts: ["Seller beware", "Buyer beware", "Buyer protected", "Seller protected"],
+        ans: 1,
+        exp: "'Caveat Emptor' means 'let the buyer beware.' Under Section 16 of the Sale of Goods Act, 1930, absent an express or implied condition/warranty, the buyer must satisfy themselves about the quality and suitability of goods before purchase."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "An unpaid seller has a right of lien.",
+        reason: "Ownership must necessarily remain with the seller.",
+        opts: ["Both true", "A true, R false", "A false, R true", "Both false"],
+        ans: 1,
+        exp: "A is true — Section 47 of the Sale of Goods Act gives an unpaid seller a right of lien over goods for the price while in possession. R is false — the right of lien exists even though ownership/property may have already passed to the buyer; lien is a possessory right independent of ownership."
+      },
+      {
+        type: "normal",
+        q: "Which case is most closely associated with Separate Legal Personality?",
+        opts: ["Lee v. Lee's Air Farming", "Salomon v. Salomon", "Ashbury Railway", "Foss v. Harbottle"],
+        ans: 1,
+        exp: "Salomon v. Salomon & Co. Ltd. (1897) is the foundational case establishing that a company is a separate legal person distinct from its members, even where one person effectively controls it."
+      },
+      {
+        type: "normal",
+        q: "The Competition Act primarily aims to:",
+        opts: ["Encourage monopolies", "Regulate labour disputes", "Prevent anti-competitive practices", "Regulate taxation"],
+        ans: 2,
+        exp: "The Competition Act, 2002 aims to prevent practices having an adverse effect on competition, promote and sustain competition in markets, protect consumer interests, and ensure freedom of trade."
+      },
+      {
+        type: "match",
+        q: "Match the Following — Competition Law Concept and Meaning:",
+        listI: ["A. Cartel", "B. Predatory Pricing", "C. Tie-in Arrangement", "D. Abuse of Dominance"],
+        listII: ["1. Dominance Abuse", "2. Competitor Agreement", "3. Below-cost Pricing", "4. Conditional Sale"],
+        opts: ["A-2, B-3, C-4, D-1", "A-3, B-2, C-4, D-1", "A-1, B-3, C-2, D-4", "A-2, B-1, C-4, D-3"],
+        ans: 0,
+        exp: "Cartel — an agreement among competitors to fix prices/output (2); Predatory Pricing — selling below cost to eliminate competition (3); Tie-in Arrangement — conditioning the sale of one product on purchase of another (4); Abuse of Dominance — exploitative or exclusionary conduct by a dominant enterprise (1)."
+      },
+      {
+        type: "normal",
+        q: "A consumer purchases a defective laptop from an online platform. The remedy primarily lies under:",
+        opts: ["Partnership Act", "Consumer Protection Act, 2019", "Companies Act", "Sale of Goods Act only"],
+        ans: 1,
+        exp: "The Consumer Protection Act, 2019 provides a dedicated, accessible remedial mechanism (consumer commissions) for consumers against defective goods and deficient services, including in e-commerce transactions."
+      },
+      {
+        type: "normal",
+        q: "The doctrine of Privity of Contract under English law was relaxed in India by:",
+        opts: ["Mohori Bibee", "Chinnaya v. Ramayya", "Carlill", "Donoghue"],
+        ans: 1,
+        exp: "Chinnaya v. Ramayya (1882) relaxed the strict English privity-of-consideration rule (as in Tweddle v. Atkinson) by recognizing that consideration could move from a third party, in line with Section 2(d) of the Indian Contract Act."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Every agreement is a contract.",
+        reason: "Every contract is an agreement.",
+        opts: ["Both true", "Both false", "A false, R true", "A true, R false"],
+        ans: 2,
+        exp: "Section 2(h) of the Indian Contract Act defines a contract as 'an agreement enforceable by law.' So every contract is necessarily an agreement (R is true), but not every agreement is enforceable by law and hence not every agreement is a contract (A is false)."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Carlill", "B. Lalman Shukla", "C. Hadley v. Baxendale", "D. Mohori Bibee"],
+        listII: ["1. Reward & Knowledge", "2. Unilateral Offer", "3. Remote Damages", "4. Minor's Agreement"],
+        opts: ["A-2, B-1, C-3, D-4", "A-1, B-2, C-4, D-3", "A-3, B-1, C-2, D-4", "A-2, B-4, C-1, D-3"],
+        ans: 0,
+        exp: "Carlill v. Carbolic Smoke Ball Co. — unilateral/general offer to the world (2); Lalman Shukla v. Gauri Dutt — acceptance of a reward offer requires knowledge of it (1); Hadley v. Baxendale — remoteness of damages (3); Mohori Bibee v. Dharmodas Ghosh — a minor's agreement is void (4)."
+      },
+      {
+        type: "normal",
+        q: "A contract entered into by a minor is:",
+        opts: ["Voidable", "Valid", "Void ab initio", "Illegal"],
+        ans: 2,
+        exp: "As held in Mohori Bibee v. Dharmodas Ghosh (1903), since a minor is not competent to contract under Section 11 of the Indian Contract Act, any agreement entered into by a minor is void ab initio and cannot be ratified upon attaining majority."
+      },
+      {
+        type: "normal",
+        q: "A agrees to discover treasure by magic and B promises ₹10 lakh. The agreement is:",
+        opts: ["Void", "Voidable", "Illegal", "Enforceable"],
+        ans: 0,
+        exp: "Section 56 of the Indian Contract Act renders an agreement to do an act impossible in itself void. An agreement premised on discovering treasure 'by magic' rests on an impossible event, making it void."
+      },
+      {
+        type: "normal",
+        q: "The doctrine of Election under the Transfer of Property Act means:",
+        opts: ["One cannot approbate and reprobate", "Possession follows title", "No transfer during litigation", "No transfer without consideration"],
+        ans: 0,
+        exp: "The doctrine of election (Section 35 TPA) rests on the principle that a person cannot 'approbate and reprobate' — one cannot accept a benefit conferred by an instrument while rejecting its burden; if an instrument purports to transfer property of another while also conferring a benefit on that owner, the owner must elect to either confirm the transfer or reject it and forgo the benefit."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Section 52", "B. Section 53A", "C. Section 35", "D. Section 58"],
+        listII: ["1. Election", "2. Lis Pendens", "3. Part Performance", "4. Mortgage"],
+        opts: ["A-2, B-3, C-1, D-4", "A-1, B-2, C-4, D-3", "A-2, B-4, C-1, D-3", "A-3, B-2, C-1, D-4"],
+        ans: 0,
+        exp: "Section 52 TPA — doctrine of lis pendens (2); Section 53A — doctrine of part performance (3); Section 35 — doctrine of election (1); Section 58 — definitions and kinds of mortgage (4)."
+      },
+      {
+        type: "normal",
+        q: "A mortgage by conditional sale is:",
+        opts: ["Lease", "Mortgage", "Gift", "Exchange"],
+        ans: 1,
+        exp: "Section 58(c) of the Transfer of Property Act defines 'mortgage by conditional sale' as one of the recognized kinds of mortgage — by definition, a species of mortgage, not a lease, gift, or exchange."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Registration is compulsory for sale of immovable property worth ₹100 or more.",
+        reason: "An unregistered sale deed conveys valid title.",
+        opts: ["Both true", "A true, R false", "A false, R true", "Both false"],
+        ans: 1,
+        exp: "A is true — Section 54 TPA and Section 17 of the Registration Act mandate registration for the sale of immovable property valued at ₹100 or more. R is false — where registration is compulsory, an unregistered sale deed does not convey valid title, though it may be admissible for limited collateral purposes."
+      },
+      {
+        type: "normal",
+        q: "Which of the following best explains the doctrine of Lis Pendens?",
+        opts: ["Transfer prohibited", "Transfer void", "Transfer subject to the outcome of litigation", "Transfer illegal"],
+        ans: 2,
+        exp: "The doctrine of lis pendens (Section 52 TPA) does not prohibit or void a transfer made during pending litigation — it simply makes such a transfer subject to whatever the court ultimately decides regarding the disputed rights."
+      },
+      {
+        type: "normal",
+        q: "Under the Arbitration and Conciliation Act, 1996, the principle of Competence-Competence means:",
+        opts: ["Court decides jurisdiction", "Arbitrator decides own jurisdiction initially", "Government decides jurisdiction", "Parties cannot challenge jurisdiction"],
+        ans: 1,
+        exp: "The principle of 'kompetenz-kompetenz' (Section 16 of the Arbitration and Conciliation Act, 1996) empowers an arbitral tribunal to rule on its own jurisdiction in the first instance, including objections to the existence or validity of the arbitration agreement."
+      },
+      {
+        type: "match",
+        q: "Match the Following — Arbitration Case and Principle:",
+        listI: ["A. BALCO", "B. Chloro Controls", "C. Vidya Drolia", "D. Bharat Aluminium"],
+        listII: ["1. Seat of Arbitration", "2. Group of Companies Doctrine", "3. Arbitrability", "4. Territoriality Principle"],
+        opts: ["A-4, B-2, C-3, D-1", "A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3", "A-4, B-3, C-2, D-1"],
+        ans: 0,
+        exp: "BALCO v. Kaiser Aluminium (2012) — laid down the territoriality principle for Part I applicability (4); Chloro Controls India v. Severn Trent (2013) — Group of Companies doctrine binding non-signatories (2); Vidya Drolia v. Durga Trading Corp (2021) — test for arbitrability of disputes (3); the BALCO line of cases (Bharat Aluminium Co.) — significance of the 'seat' of arbitration (1)."
+      },
+      {
+        type: "normal",
+        q: "A judgment obtained by fraud upon the court:",
+        opts: ["Operates as Res Judicata", "Is protected by finality", "Can be challenged despite finality principles", "Is immune from review"],
+        ans: 2,
+        exp: "It is a settled principle that 'fraud vitiates everything' — a judgment obtained by fraud is a nullity and can be challenged or set aside even after it has become final, notwithstanding res judicata or the principle of finality of judgments."
+      }
+    ]
+  },
+  {
+    id: "E",
+    title: "RTI, Intellectual Property Rights, Cyber Law & Mixed Revision",
+    short: "RTI, IPR, Cyber & Mixed",
+    color: "#5B2D8E",
+    bg: "#faf0ff",
+    questions: [
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Shreya Singhal", "B. Puttaswamy", "C. Anuradha Bhasin", "D. Faheema Shirin"],
+        listII: ["1. Section 66A", "2. Privacy", "3. Internet Restrictions", "4. Internet Access & Education"],
+        opts: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-3, C-2, D-4", "A-4, B-2, C-1, D-3"],
+        ans: 0,
+        exp: "Shreya Singhal v. Union of India (2015) — struck down Section 66A IT Act (1); Puttaswamy v. Union of India (2017) — right to privacy is fundamental (2); Anuradha Bhasin v. Union of India (2020) — judicial review of internet restrictions in J&K (3); Faheema Shirin v. State of Kerala (2019) — right to access the internet as part of Article 21 and the right to education (4)."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "The right to information is considered a facet of Article 19(1)(a).",
+        reason: "Citizens cannot meaningfully exercise freedom of speech without access to information.",
+        opts: ["Both true and R explains A", "Both true but R not explanation", "A true, R false", "A false, R true"],
+        ans: 0,
+        exp: "Courts (e.g., State of U.P. v. Raj Narain, S.P. Gupta v. Union of India) have held that the right to know/right to information is implicit in the freedom of speech and expression under Article 19(1)(a), because that freedom presupposes access to information — R correctly explains why A is true."
+      },
+      {
+        type: "normal",
+        q: "Information concerning national security may be denied under RTI because:",
+        opts: ["RTI creates an absolute right", "Certain exemptions exist", "Parliament decides each case", "Courts alone decide disclosure"],
+        ans: 1,
+        exp: "The RTI Act, 2005 is not an absolute right — Section 8 (exemptions) and the Second Schedule carve out specific categories of information, including matters affecting sovereignty, security, strategic, scientific or economic interests of the State, that may be denied."
+      },
+      {
+        type: "normal",
+        q: "Which authority hears the first appeal under the RTI Act?",
+        opts: ["High Court", "Central Information Commission", "First Appellate Authority", "Supreme Court"],
+        ans: 2,
+        exp: "Under Section 19(1) of the RTI Act, 2005, the first appeal against a PIO's decision lies to an officer senior in rank within the same public authority, designated as the First Appellate Authority. The second appeal lies to the Information Commission."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Section 6", "B. Section 8", "C. Section 19", "D. Section 20"],
+        listII: ["1. Penalties", "2. Application", "3. Appeals", "4. Exemptions"],
+        opts: ["A-2, B-4, C-3, D-1", "A-4, B-2, C-1, D-3", "A-2, B-1, C-4, D-3", "A-3, B-2, C-4, D-1"],
+        ans: 0,
+        exp: "Section 6 RTI Act — procedure for making a request/application for information (2); Section 8 — exemptions from disclosure (4); Section 19 — appeals (3); Section 20 — penalties for PIOs (1)."
+      },
+      {
+        type: "normal",
+        q: "A pharmaceutical company seeks a patent for a minor modification of an existing drug without enhanced efficacy. The leading case relevant is:",
+        opts: ["Yahoo v. Akash Arora", "Novartis v. Union of India", "Shreya Singhal", "Eastern Book Company"],
+        ans: 1,
+        exp: "Novartis AG v. Union of India (2013) interpreted Section 3(d) of the Patents Act, holding that a new form of a known substance cannot be patented unless it shows significantly enhanced therapeutic efficacy over the known substance."
+      },
+      {
+        type: "normal",
+        q: "The doctrine against 'evergreening' of patents was discussed extensively in:",
+        opts: ["Novartis", "Vishaka", "Salomon", "BALCO"],
+        ans: 0,
+        exp: "The Novartis case extensively addressed and curtailed 'evergreening' — the practice of obtaining successive patents on minor/incremental modifications of existing drugs to extend market exclusivity without genuine therapeutic improvement."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Copyright protects expression.",
+        reason: "Copyright protects ideas, themes and concepts themselves.",
+        opts: ["Both true", "A true, R false", "A false, R true", "Both false"],
+        ans: 1,
+        exp: "A is true — copyright protects the original expression of a work. R is false — copyright explicitly does NOT protect ideas, concepts, themes, methods, or facts themselves (the idea-expression dichotomy), only their original expression."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Invention", "B. Brand Name", "C. Literary Work", "D. Geographical Origin"],
+        listII: ["1. Trademark", "2. Patent", "3. Copyright", "4. GI"],
+        opts: ["A-2, B-1, C-3, D-4", "A-1, B-2, C-4, D-3", "A-2, B-3, C-1, D-4", "A-4, B-1, C-2, D-3"],
+        ans: 0,
+        exp: "Invention is protected by Patent (2); Brand Name by Trademark (1); Literary Work by Copyright (3); Geographical Origin by a Geographical Indication (4)."
+      },
+      {
+        type: "normal",
+        q: "Which of the following cannot ordinarily be patented in India?",
+        opts: ["Novel machine", "New chemical compound", "Mathematical method", "Industrial process"],
+        ans: 2,
+        exp: "Section 3(k) of the Patents Act, 1970 excludes mathematical methods, business methods, computer programs per se, and algorithms from patentability, whereas novel machines, chemical compounds (subject to S.3(d)) and industrial processes are generally patentable."
+      },
+      {
+        type: "normal",
+        q: "The case of Yahoo Inc. v. Akash Arora is associated with:",
+        opts: ["Patent infringement", "Cyber-squatting", "Copyright piracy", "Trade secrets"],
+        ans: 1,
+        exp: "Yahoo! Inc. v. Akash Arora (1999, Delhi HC) was among the earliest Indian cases on cyber-squatting/domain name disputes, restraining the defendant from using a deceptively similar domain name ('yahooindia.com')."
+      },
+      {
+        type: "normal",
+        q: "A famous trademark receives protection even against unrelated goods under the doctrine of:",
+        opts: ["Dilution", "Passing Off", "Caveat Emptor", "Fair Use"],
+        ans: 0,
+        exp: "The doctrine of 'dilution' protects well-known trademarks from use on unrelated/dissimilar goods or services where such use would weaken or tarnish the distinctiveness or reputation of the famous mark, even without any likelihood of confusion."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Passing Off protects unregistered trademarks.",
+        reason: "Trademark registration is the sole basis of trademark rights.",
+        opts: ["Both true", "A true, R false", "A false, R true", "Both false"],
+        ans: 1,
+        exp: "A is true — passing off is a common law tort protecting goodwill in an unregistered mark. R is false — trademark rights in India also arise from use (protected via passing off), independent of registration; registration is not the sole basis of trademark rights."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Yahoo", "B. Novartis", "C. Shreya Singhal", "D. Eastern Book Company"],
+        listII: ["1. Domain Name Protection", "2. Evergreening", "3. Section 66A", "4. Modicum of Creativity"],
+        opts: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-4, C-2, D-3", "A-3, B-2, C-1, D-4"],
+        ans: 0,
+        exp: "Yahoo Inc. v. Akash Arora — domain name protection (1); Novartis — patent evergreening (2); Shreya Singhal — Section 66A struck down (3); Eastern Book Company v. D.B. Modak (2008) — the 'modicum of creativity'/skill-and-judgment standard for copyright in compilations (4)."
+      },
+      {
+        type: "normal",
+        q: "Under the IT Act, digital signatures are based upon:",
+        opts: ["Symmetric cryptography", "Public Key Infrastructure", "Oral authentication", "Biometrics alone"],
+        ans: 1,
+        exp: "Section 3 of the Information Technology Act, 2000 is based on asymmetric cryptography and hash functions within a Public Key Infrastructure (PKI) framework, using a private key to create a digital signature and a corresponding public key, certified by a Certifying Authority, to verify it."
+      },
+      {
+        type: "normal",
+        q: "Which case struck down Section 66A of the IT Act?",
+        opts: ["Puttaswamy", "Vishaka", "Shreya Singhal", "Anuradha Bhasin"],
+        ans: 2,
+        exp: "Shreya Singhal v. Union of India (2015) struck down Section 66A of the IT Act, 2000 in its entirety as unconstitutional for being vague, overbroad, and violative of Article 19(1)(a)."
+      },
+      {
+        type: "normal",
+        q: "A hacker gains unauthorized access to a computer network and steals confidential data. Potential liability may arise under:",
+        opts: ["IT Act only", "Penal law only", "Both IT Act and criminal law", "Neither"],
+        ans: 2,
+        exp: "Unauthorized access and data theft attract liability under the IT Act, 2000 (e.g., Sections 43, 66, 66B, 66C, 72) as well as under general criminal law (theft, criminal breach of trust, etc.), since cyber offences often overlap with conventional penal provisions."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Electronic records may be admissible in evidence.",
+        reason: "Compliance with statutory requirements regarding electronic evidence is necessary.",
+        opts: ["Both true and R explains A", "Both true but R not explanation", "A true, R false", "A false, R true"],
+        ans: 0,
+        exp: "Sections 65A/65B of the Evidence Act make electronic records admissible (A is true), but only on compliance with statutory certification/authentication requirements such as a Section 65B certificate, as held in Anvar P.V. v. P.K. Basheer (2014) — R correctly explains the condition for A."
+      },
+      {
+        type: "normal",
+        q: "Which international agreement sets minimum standards for intellectual property protection among WTO members?",
+        opts: ["Berne Convention", "Paris Convention", "TRIPS Agreement", "Budapest Treaty"],
+        ans: 2,
+        exp: "The Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS), administered under the WTO framework, sets minimum standards for patents, copyrights, trademarks, geographical indications, and other forms of IP protection that member states must implement."
+      },
+      {
+        type: "match",
+        q: "Match the Following:",
+        listI: ["A. Berne Convention", "B. Paris Convention", "C. Madrid Protocol", "D. TRIPS"],
+        listII: ["1. Trademarks", "2. Copyright", "3. International Trademark Registration", "4. WTO IPR Standards"],
+        opts: ["A-2, B-1, C-3, D-4", "A-1, B-2, C-3, D-4", "A-2, B-3, C-1, D-4", "A-4, B-1, C-2, D-3"],
+        ans: 0,
+        exp: "Berne Convention — protection of literary and artistic works/copyright (2); Paris Convention — industrial property including trademarks and patents (1); Madrid Protocol — international registration of trademarks (3); TRIPS — minimum WTO IPR standards (4)."
+      },
+      {
+        type: "match",
+        q: "Match the Following (Mixed Revision):",
+        listI: ["A. Kesavananda Bharati", "B. Bachan Singh", "C. Salomon", "D. Novartis"],
+        listII: ["1. Basic Structure", "2. Rarest of Rare", "3. Separate Legal Entity", "4. Patent Evergreening"],
+        opts: ["A-1, B-2, C-3, D-4", "A-2, B-1, C-3, D-4", "A-1, B-3, C-2, D-4", "A-4, B-2, C-1, D-3"],
+        ans: 0,
+        exp: "Kesavananda Bharati — Basic Structure doctrine (1); Bachan Singh — Rarest of Rare doctrine for death penalty (2); Salomon v. Salomon — Separate Legal Entity (3); Novartis — patent evergreening (4)."
+      },
+      {
+        type: "assertion",
+        q: "Consider the following Assertion and Reason:",
+        assertion: "Judicial review is part of the Basic Structure.",
+        reason: "Parliament can completely exclude judicial review by constitutional amendment.",
+        opts: ["Both true", "A true, R false", "A false, R true", "Both false"],
+        ans: 1,
+        exp: "A is true — judicial review (especially of the Supreme Court and High Courts) has been held to be part of the basic structure (Minerva Mills, L. Chandra Kumar). R is false — precisely because judicial review is part of the basic structure, Parliament cannot completely exclude or abolish it through a constitutional amendment under Article 368."
+      },
+      {
+        type: "normal",
+        q: "Which of the following doctrines belongs primarily to Administrative Law?",
+        opts: ["Indoor Management", "Legitimate Expectation", "Caveat Emptor", "Lis Pendens"],
+        ans: 1,
+        exp: "Legitimate expectation is an Administrative Law doctrine governing the conduct of public authorities. Indoor Management is a Company Law doctrine, Caveat Emptor belongs to Sale of Goods Law, and Lis Pendens is a Property Law doctrine under the TPA."
+      },
+      {
+        type: "normal",
+        q: "A transfer of property during pending litigation is governed by:",
+        opts: ["Election", "Part Performance", "Lis Pendens", "Estoppel"],
+        ans: 2,
+        exp: "A transfer of property during the pendency of litigation directly concerning the right to that property is governed by the doctrine of lis pendens under Section 52 of the Transfer of Property Act, 1882."
+      },
+      {
+        type: "normal",
+        q: "Which of the following combinations is correctly matched?",
+        opts: ["Foss v. Harbottle — Indoor Management", "Turquand — Separate Legal Entity", "Salomon — Separate Legal Entity", "Novartis — Privacy"],
+        ans: 2,
+        exp: "Salomon v. Salomon is correctly associated with the doctrine of Separate Legal Entity. Foss v. Harbottle relates to majority rule (Indoor Management is Turquand's doctrine), Turquand relates to Indoor Management (not Separate Legal Entity), and Novartis relates to patent evergreening, not privacy."
+      }
+    ]
+  }
+];
+
+const TOTAL_Q = SECTIONS.reduce((sum, s) => sum + s.questions.length, 0); // 100
+const DURATION = 90 * 60;
+
+// Precompute starting global index for each section
+const SECTION_OFFSETS = [];
+(function computeOffsets() {
+  let off = 0;
+  for (const s of SECTIONS) {
+    SECTION_OFFSETS.push(off);
+    off += s.questions.length;
+  }
+})();
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let state = {
+  phase: "intro", // intro | test | result
+  answers: {},     // globalIdx -> optionIdx
+  visited: {},     // globalIdx -> true
+  timeLeft: DURATION,
+  currentSection: 0,
+  currentQ: 0,
+  timerHandle: null
+};
+
+const root = document.getElementById("root");
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return m + ":" + s;
+}
+
+function globalIndex(si, qi) { return SECTION_OFFSETS[si] + qi; }
+
+function getQStatus(si, qi) {
+  const gi = globalIndex(si, qi);
+  if (state.answers[gi] !== undefined) return "answered";
+  if (state.visited[gi]) return "visited";
+  return "unseen";
+}
+
+function computeSectionScores() {
+  return SECTIONS.map((s, si) => {
+    let c = 0, w = 0, u = 0;
+    s.questions.forEach((q, qi) => {
+      const gi = globalIndex(si, qi);
+      const a = state.answers[gi];
+      if (a === undefined) u++;
+      else if (a === q.ans) c++;
+      else w++;
+    });
+    return { correct: c, wrong: w, unattempted: u };
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function startTimer() {
+  if (state.timerHandle) clearInterval(state.timerHandle);
+  state.timerHandle = setInterval(() => {
+    state.timeLeft -= 1;
+    if (state.timeLeft <= 0) {
+      state.timeLeft = 0;
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+      state.phase = "result";
+      render();
+      return;
+    }
+    const timerEl = document.getElementById("timer-display");
+    if (timerEl) {
+      timerEl.textContent = "⏱ " + formatTime(state.timeLeft);
+      timerEl.className = "timer-box " + timerClass();
+    } else {
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+    }
+  }, 1000);
+}
+
+function timerClass() {
+  if (state.timeLeft < 300) return "timer-red";
+  if (state.timeLeft < 900) return "timer-amber";
+  return "timer-green";
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function beginTest() {
+  state.phase = "test";
+  state.visited[globalIndex(0, 0)] = true;
+  render();
+  startTimer();
+}
+
+function selectAnswer(gi, optIdx) {
+  state.answers[gi] = optIdx;
+  state.visited[gi] = true;
+  render();
+}
+
+function navigate(si, qi) {
+  state.currentSection = si;
+  state.currentQ = qi;
+  state.visited[globalIndex(si, qi)] = true;
+  render();
+}
+
+function submitTest() {
+  if (state.timerHandle) {
+    clearInterval(state.timerHandle);
+    state.timerHandle = null;
+  }
+  state.phase = "result";
+  render();
+}
+
+function retakeTest() {
+  state.phase = "intro";
+  state.answers = {};
+  state.visited = {};
+  state.timeLeft = DURATION;
+  state.currentSection = 0;
+  state.currentQ = 0;
+  if (state.timerHandle) {
+    clearInterval(state.timerHandle);
+    state.timerHandle = null;
+  }
+  render();
+}
+
+function prevQuestion() {
+  const gi = globalIndex(state.currentSection, state.currentQ);
+  if (gi === 0) return;
+  if (state.currentQ > 0) {
+    navigate(state.currentSection, state.currentQ - 1);
+  } else {
+    const prevSection = state.currentSection - 1;
+    navigate(prevSection, SECTIONS[prevSection].questions.length - 1);
+  }
+}
+
+function nextQuestion() {
+  const gi = globalIndex(state.currentSection, state.currentQ);
+  if (gi >= TOTAL_Q - 1) return;
+  if (state.currentQ < SECTIONS[state.currentSection].questions.length - 1) {
+    navigate(state.currentSection, state.currentQ + 1);
+  } else {
+    navigate(state.currentSection + 1, 0);
+  }
+}
+
+/* ============================================================
+   RENDER: question prompt body (handles match / assertion / normal)
+   ============================================================ */
+function renderQuestionBody(q, gi, section) {
+  let html = `<div class="question-text">
+      <span class="qnum" style="color:${section.color};">Q${gi + 1}.</span>${escapeHtml(q.q)}
+      ${q.type === "match" ? `<span class="tag-pill tag-match">Match</span>` : ""}
+      ${q.type === "assertion" ? `<span class="tag-pill tag-ar">Assertion-Reason</span>` : ""}
+    </div>`;
+
+  if (q.type === "match") {
+    const rows = q.listI.map((li, idx) => `<tr><td>${escapeHtml(li)}</td><td>${escapeHtml(q.listII[idx])}</td></tr>`).join("");
+    html += `
+      <table class="match-table">
+        <thead><tr><th>List I</th><th>List II</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  } else if (q.type === "assertion") {
+    html += `
+      <div class="ar-block">
+        <div><span class="ar-label">Assertion (A):</span>${escapeHtml(q.assertion)}</div>
+        <div><span class="ar-label">Reason (R):</span>${escapeHtml(q.reason)}</div>
+      </div>
+    `;
+  }
+
+  return html;
+}
+
+/* ============================================================
+   RENDER: INTRO
+   ============================================================ */
+function renderIntro() {
+  const sectionsHtml = SECTIONS.map(s => `
+    <div class="intro-section-row" style="color:${s.color}">
+      <span class="name">Section ${s.id} — ${escapeHtml(s.short)}</span>
+      <span class="count">${s.questions.length} MCQs × 1 Mark</span>
+    </div>
+  `).join("");
+
+  root.innerHTML = `
+    <div class="intro-wrap">
+      <div class="intro-card">
+        <div class="intro-head">
+          <div class="intro-eyebrow">Panjab University</div>
+          <h1 class="intro-title">PU CET (PG) LLM</h1>
+          <div class="intro-sub">Hard Mock Test — 1 &nbsp;|&nbsp; 2026/2027</div>
+          <div class="intro-badge">PYQ-Oriented • Match the Following • Assertion-Reason • Case Law</div>
+        </div>
+
+        <div class="intro-panel">
+          <div class="intro-stats">
+            <div class="intro-stat"><div class="val">100</div><div class="label">Questions</div></div>
+            <div class="intro-stat"><div class="val">90 min</div><div class="label">Duration</div></div>
+            <div class="intro-stat"><div class="val">100</div><div class="label">Total Marks</div></div>
+          </div>
+          <div class="intro-sections">${sectionsHtml}</div>
+        </div>
+
+        <div class="intro-instructions">
+          <strong>📋 Instructions:</strong> Each question carries 1 mark. No negative marking. This paper is set at the difficult / topper level seen in PU CET PG LLM PYQs — featuring Match the Following, Assertion-Reason and case-law based illustration questions. Timer starts as soon as you begin. Submit before time runs out.
+        </div>
+
+        <button class="btn-primary" id="begin-btn">▶ Begin Mock Test</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("begin-btn").addEventListener("click", beginTest);
+}
+
+/* ============================================================
+   RENDER: TEST
+   ============================================================ */
+function renderTest() {
+  const si = state.currentSection;
+  const qi = state.currentQ;
+  const section = SECTIONS[si];
+  const q = section.questions[qi];
+  const gi = globalIndex(si, qi);
+  const sectionScores = computeSectionScores();
+
+  // Section tabs
+  const sectionTabsHtml = SECTIONS.map((s, idx) => {
+    const ss = sectionScores[idx];
+    const active = idx === si;
+    return `
+      <button class="section-btn" data-section="${idx}"
+        style="color:${s.color}; background:${active ? s.bg : "transparent"}; border:1px solid ${active ? s.color : "transparent"}; font-weight:${active ? 700 : 500};">
+        <div>${s.id}. ${escapeHtml(s.short)}</div>
+        <div class="sec-stats">✅${ss.correct} ❌${ss.wrong} ⬜${ss.unattempted}</div>
+      </button>
+    `;
+  }).join("");
+
+  // Question palette for current section
+  const paletteHtml = section.questions.map((_, idx) => {
+    const status = getQStatus(si, idx);
+    const isActive = idx === qi;
+    let bg = "#e2e8f0", color = "#1e293b", border = "1px solid transparent";
+    if (isActive) { bg = "#0f1b3c"; color = "white"; border = "2px solid #0f1b3c"; }
+    else if (status === "answered") { bg = section.color; color = "white"; }
+    else if (status === "visited") { bg = "#fde68a"; color = "#1e293b"; }
+    return `<button class="qbtn" data-section="${si}" data-q="${idx}" style="background:${bg}; color:${color}; border:${border};">${globalIndex(si, idx) + 1}</button>`;
+  }).join("");
+
+  // Options
+  const optionsHtml = q.opts.map((opt, oi) => {
+    const selected = state.answers[gi] === oi;
+    return `
+      <button class="option-btn ${selected ? "selected" : ""}" data-opt="${oi}"
+        style="background:${selected ? section.bg : "#f8f9fc"}; border:${selected ? "2px solid " + section.color : "1px solid #e2e8f0"}; color:${selected ? section.color : "#374151"};">
+        <span class="opt-letter ${selected ? "selected" : ""}" style="background:${selected ? section.color : "#e2e8f0"};">${String.fromCharCode(65 + oi)}</span>
+        <span class="opt-text">${escapeHtml(opt)}</span>
+      </button>
+    `;
+  }).join("");
+
+  const answeredCount = Object.keys(state.answers).length;
+  const isFirst = gi === 0;
+  const isLast = gi === TOTAL_Q - 1;
+
+  root.innerHTML = `
+    <div class="test-wrap">
+      <div class="test-header">
+        <div class="title">PU CET LLM Hard Mock Test 1</div>
+        <div id="timer-display" class="timer-box ${timerClass()}">⏱ ${formatTime(state.timeLeft)}</div>
+        <button class="btn-submit-top" id="submit-top-btn">Submit</button>
+      </div>
+
+      <div class="test-body">
+        <div class="sidebar">
+          <div class="panel">
+            <div class="panel-title">SECTIONS</div>
+            ${sectionTabsHtml}
+          </div>
+          <div class="panel">
+            <div class="panel-title">QUESTIONS</div>
+            <div class="qgrid">${paletteHtml}</div>
+            <div class="legend">
+              <span class="legend-swatch" style="background:${section.color};"></span>Answered &nbsp;
+              <span class="legend-swatch" style="background:#fde68a;"></span>Visited
+            </div>
+          </div>
+        </div>
+
+        <div class="question-area">
+          <div class="question-card">
+            <div class="section-tag" style="background:${section.bg}; border:1px solid ${section.color}50; color:${section.color};">
+              <span>Section ${section.id} — ${escapeHtml(section.short)}</span>
+              <span class="count">Q ${gi + 1} of ${TOTAL_Q}</span>
+            </div>
+            ${renderQuestionBody(q, gi, section)}
+            <div class="options">${optionsHtml}</div>
+          </div>
+
+          <div class="nav-row">
+            <button class="nav-btn" id="prev-btn" ${isFirst ? "disabled" : ""}>← Previous</button>
+            <div class="nav-status">${answeredCount}/${TOTAL_Q} answered</div>
+            ${isLast
+              ? `<button class="nav-btn submit" id="submit-bottom-btn">Submit Test</button>`
+              : `<button class="nav-btn next" id="next-btn">Next →</button>`
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Listeners
+  document.getElementById("submit-top-btn").addEventListener("click", submitTest);
+  const submitBottom = document.getElementById("submit-bottom-btn");
+  if (submitBottom) submitBottom.addEventListener("click", submitTest);
+
+  document.getElementById("prev-btn").addEventListener("click", prevQuestion);
+  const nextBtn = document.getElementById("next-btn");
+  if (nextBtn) nextBtn.addEventListener("click", nextQuestion);
+
+  document.querySelectorAll(".section-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.getAttribute("data-section"), 10);
+      navigate(idx, 0);
+    });
+  });
+
+  document.querySelectorAll(".qbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const s = parseInt(btn.getAttribute("data-section"), 10);
+      const q2 = parseInt(btn.getAttribute("data-q"), 10);
+      navigate(s, q2);
+    });
+  });
+
+  document.querySelectorAll(".option-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const oi = parseInt(btn.getAttribute("data-opt"), 10);
+      selectAnswer(gi, oi);
+    });
+  });
+}
+
+/* ============================================================
+   RENDER: RESULT
+   ============================================================ */
+function renderResult() {
+  const allQuestions = [];
+  SECTIONS.forEach((s, si) => {
+    s.questions.forEach((q, qi) => {
+      allQuestions.push({ ...q, sectionIdx: si, questionIdx: qi, globalIdx: globalIndex(si, qi) });
+    });
+  });
+
+  const attempted = Object.keys(state.answers).length;
+  const correct = allQuestions.filter(q => state.answers[q.globalIdx] === q.ans).length;
+  const wrong = attempted - correct;
+  const unattempted = TOTAL_Q - attempted;
+  const percentage = ((correct / TOTAL_Q) * 100).toFixed(1);
+
+  const sectionScores = computeSectionScores();
+
+  const grade = correct >= 75 ? "Excellent" : correct >= 60 ? "Good" : correct >= 45 ? "Average" : "Needs Improvement";
+  const gradeColor = correct >= 75 ? "#2C5F2E" : correct >= 60 ? "#B8860B" : correct >= 45 ? "#d97706" : "#8B1A1A";
+
+  // Summary cards
+  const summaryHtml = `
+    <div class="summary-card" style="background:#f0fff4; border:1px solid #2C5F2E30;">
+      <div class="val" style="color:#2C5F2E;">${correct}</div><div class="label">✅ Correct</div>
+    </div>
+    <div class="summary-card" style="background:#fff5f5; border:1px solid #8B1A1A30;">
+      <div class="val" style="color:#8B1A1A;">${wrong}</div><div class="label">❌ Wrong</div>
+    </div>
+    <div class="summary-card" style="background:#f8f9fc; border:1px solid #64748b30;">
+      <div class="val" style="color:#64748b;">${unattempted}</div><div class="label">⬜ Skipped</div>
+    </div>
+  `;
+
+  // Section-wise performance
+  const sectionWiseHtml = SECTIONS.map((s, si) => {
+    const ss = sectionScores[si];
+    const total = s.questions.length;
+    const pct = (ss.correct / total) * 100;
+    return `
+      <div class="sw-row">
+        <div class="sw-head">
+          <span class="name" style="color:${s.color};">Section ${s.id} — ${escapeHtml(s.short)}</span>
+          <span class="score">${ss.correct}/${total}</span>
+        </div>
+        <div class="sw-bar-bg"><div class="sw-bar-fill" style="background:${s.color}; width:${pct}%;"></div></div>
+        <div class="sw-detail">✅ ${ss.correct} &nbsp; ❌ ${ss.wrong} &nbsp; ⬜ ${ss.unattempted}</div>
+      </div>
+    `;
+  }).join("");
+
+  // Detailed solutions per section
+  const solutionsHtml = SECTIONS.map((s, si) => {
+    const qsHtml = s.questions.map((q, qi) => {
+      const gi = globalIndex(si, qi);
+      const ua = state.answers[gi];
+      const isCorrect = ua === q.ans;
+      const isWrong = ua !== undefined && ua !== q.ans;
+      const isSkipped = ua === undefined;
+
+      const optsHtml = q.opts.map((opt, oi) => {
+        const isCorrOpt = oi === q.ans;
+        const isUserOpt = oi === ua;
+        let cls = "sol-opt";
+        if (isCorrOpt) cls += " correct-opt";
+        if (isUserOpt && !isCorrOpt) cls += " user-wrong-opt";
+        let marks = "";
+        if (isCorrOpt) marks += " ✅";
+        if (isUserOpt && !isCorrOpt) marks += " ❌";
+        return `<div class="${cls}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}${marks}</div>`;
+      }).join("");
+
+      const cardCls = isCorrect ? "sol-card correct" : isWrong ? "sol-card wrong" : "sol-card";
+
+      return `
+        <div class="${cardCls}">
+          <div class="sol-q">
+            <div class="qno">Q${gi + 1}</div>
+            ${renderQuestionBody(q, gi, s)}
+          </div>
+          <div class="sol-body">
+            ${optsHtml}
+            <div class="sol-explanation"><strong>Explanation:</strong> ${escapeHtml(q.exp)}</div>
+            ${isSkipped ? `<div class="sol-skipped">⬜ Not attempted</div>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div>
+        <div class="sol-section-tag" style="background:${s.bg}; border-color:${s.color};">
+          <span class="name" style="color:${s.color};">Section ${s.id} — ${escapeHtml(s.title)}</span>
+        </div>
+        ${qsHtml}
+      </div>
+    `;
+  }).join("");
+
+  root.innerHTML = `
+    <div class="result-wrap">
+      <div class="result-inner">
+        <div class="result-hero">
+          <div class="result-eyebrow">PU CET (PG) LLM HARD MOCK TEST — 1</div>
+          <h1 class="result-title">Your Result</h1>
+          <div class="result-score">${correct}<span class="out-of">/${TOTAL_Q}</span></div>
+          <div class="result-pct">${percentage}%</div>
+          <div class="result-grade" style="background:${gradeColor};">${grade}</div>
+        </div>
+
+        <div class="result-summary">${summaryHtml}</div>
+
+        <div class="result-section">
+          <h2>Section-wise Performance</h2>
+          ${sectionWiseHtml}
+        </div>
+
+        <div class="result-section">
+          <h2>Detailed Solutions</h2>
+          ${solutionsHtml}
+        </div>
+
+        <button class="btn-retake" id="retake-btn">🔄 Retake Test</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("retake-btn").addEventListener("click", retakeTest);
+}
+
+/* ============================================================
+   MAIN RENDER DISPATCH
+   ============================================================ */
+function render() {
+  if (state.phase === "intro") renderIntro();
+  else if (state.phase === "test") renderTest();
+  else if (state.phase === "result") renderResult();
+}
+
+render();
+</script>
+</body>
+</html>
